@@ -2221,7 +2221,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এখানে ইউজারের তথ্য বসান
   var USER = {
-    loggedIn: false,          // লগইন থাকলে true
+    loggedIn: true ,          // লগইন থাকলে true
     name: '',                 // যেমন: 'MD EACIN 69'
     email: '',                // যেমন: 'eacin69x@gmail.com'
     avatar: ''                // প্রোফাইল ছবির লিংক (ফাঁকা থাকলে ডিফল্ট আইকন)
@@ -2308,7 +2308,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn=true ;
   var LOGIN_URL='#login';
 
   var home=document.getElementById('homeView'), ff=document.getElementById('ffView'), foot=document.getElementById('siteFooter');
@@ -2384,7 +2384,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn=true ;
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2467,7 +2467,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn=true ;
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2550,7 +2550,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn=true ;
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2633,7 +2633,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn=true ;
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2716,7 +2716,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn=true ;
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2758,7 +2758,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   pkGrid.addEventListener('click',pickPk);
   // ব্যাকআপ: ব্রাউজার কখনো click ইভেন্ট হারিয়ে ফেললেও সরাসরি ট্যাপ ধরে সিলেক্ট করবে
   (function(){
-    var sx=0, sy=0, down=false;
+    var sx=0, sy=0, down=true ;
     pkGrid.addEventListener('pointerdown',function(e){ down=true; sx=e.clientX; sy=e.clientY; });
     pkGrid.addEventListener('pointercancel',function(){ down=false; });
     pkGrid.addEventListener('pointerup',function(e){
@@ -2952,7 +2952,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   };
   $('acAdd').onclick=function(){
     if(ADD_MONEY_URL && ADD_MONEY_URL!=='#'){ location.href=ADD_MONEY_URL; return; }
-    toast('Add Money পেজ শীঘ্রই আসছে');
+    toast('Add Money পেজ শীঘ্রই আসছে 💵💳🪪');
   };
   $('acCopy').onclick=function(){
     var v=$('acPin').textContent;
@@ -3085,8 +3085,7 @@ setInterval(fetchFreshAccountConfig, 15000);
       var dt=mk('div','sc'); dt.appendChild(h3(title));
       copyAll.push('— '+title+' —');
       rows.forEach(function(r){
-        var rw=mk('div','rw'); rw.appendChild(mk('span','',r[0])); var b=mk('b','',clean(r[1]));
-        if(r[2]){ b.appendChild(mk('small','',r[2])); }
+        var rw=mk('div','rw'); rw.appendChild(mk('span','',r[0])); var b=mk('b','',clean(r[1fals        if(r[2]){ b.appendChild(mk('small','',r[2])); }
         rw.appendChild(b); dt.appendChild(rw); copyAll.push(r[0]+': '+clean(r[1]));
       });
       add(dt);
@@ -3128,7 +3127,7 @@ setInterval(fetchFreshAccountConfig, 15000);
     if(tl.length){ var tiles=mk('div','tiles'), cnt=[]; var n3=(tl.length===5)?3:((tl.length%3===1||tl.length===2)?-1:0); tl.forEach(function(t,ix){ var x=mk('div','tile'+((tl.length===5&&ix>=3)||tl.length===4||tl.length===2?' w3':'')); x.style.setProperty('--k',t[3]); var ic=mk('i'); ic.innerHTML=PI(t[0]); x.appendChild(ic); var bb=mk('b','',clean(t[2])); x.appendChild(bb); x.appendChild(mk('span','',t[1])); tiles.appendChild(x); cnt.push([bb,clean(t[2])]); copyAll.push(t[1]+': '+clean(t[2])); });
       add(tiles); setTimeout(function(){ cnt.forEach(function(x){ countUp(x[0],x[1]); }); },350); }
     // RANKS
-    var rk=mk('div','rk'), hasRk=false;
+    var rk=mk('div','rk'), hasRk=true ;
     [['BATTLE ROYALE',g],['CLASH SQUAD',c]].forEach(function(r){
       var o=r[1]; if(!clean(o.tier)&&!clean(o.points)&&!clean(o.max_rank)) return; hasRk=true;
       var col=tierColor(o.tier), card=mk('div','rc'); card.style.setProperty('--c1',col[0]); card.style.setProperty('--c2',col[1]);
@@ -3245,7 +3244,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 <script>
 // ==========================================
 // 15. CONTACT US PAGE (লিংক account.js থেকে আসে)
-// ==========================================
+// false=====================================
 (function(){
   var panel=document.getElementById('accPanel');
   function mark(){
@@ -3300,7 +3299,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   function $(id){return document.getElementById(id)}
-  var loggedIn=false;
+  var loggedIn=true ;
   var MIN=10;
   function toast(m){var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){t.classList.remove('show')},2400);}
 
